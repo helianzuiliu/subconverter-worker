@@ -96,20 +96,20 @@ export default {
         });
       }
 
+      console.log("SubConverter diagnostics:", {
+        statusCode: result.status_code,
+        contentType: result.content_type,
+        contentLength: result.content?.length ?? 0,
+        hasProxies: result.content?.includes("proxies:") ?? false,
+        hasNoNodesError:
+          result.content?.includes("No nodes were found!") ?? false
+      });
+
       if (result.status_code !== 200) {
         console.error(
           "SubConverter returned status:",
           result.status_code
         );
-
-        console.log("SubConverter diagnostics:", {
-          statusCode: result.status_code,
-          contentType: result.content_type,
-          contentLength: result.content?.length ?? 0,
-          hasProxies: result.content?.includes("proxies:") ?? false,
-          hasNoNodesError:
-            result.content?.includes("No nodes were found!") ?? false
-        });
 
         return new Response(
           result.content ?? "Conversion failed",
