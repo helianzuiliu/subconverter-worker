@@ -1,0 +1,6 @@
+proxies:
+  - name: fixture-trojan
+    type: trojan
+    server: example.invalid
+    port: 443
+    password: placeholder
