@@ -11,9 +11,6 @@ importers:
       '@jat/subconverter-wasm':
         specifier: ^0.3.2
         version: 0.3.2(supports-color@10.2.2)
-      subconverter-workers:
-        specifier: github:jyl520/subconverter
-        version: https://codeload.github.com/jyl520/subconverter/tar.gz/4d13ffe7c85478500394135189e76eaea4a9d033
     devDependencies:
       oxfmt:
         specifier: 0.76.0
@@ -1038,19 +1035,11 @@ packages:
       '@types/node':
         optional: true
 
-  smol-toml@1.9.1:
-    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
-    engines: {node: '>= 18'}
-
   stubborn-fs@2.0.0:
     resolution: {integrity: sha512-Y0AvSwDw8y+nlSNFXMm2g6L51rBGdAQT20J3YSOqxC53Lo3bjWRtr2BKcfYoAf352WYpsZSTURrA0tqhfgudPA==}
 
   stubborn-utils@1.0.2:
     resolution: {integrity: sha512-zOh9jPYI+xrNOyisSelgym4tolKTJCQd5GBhK0+0xJvcYDcwlOoxF/rnFKQ2KRZknXSG9jWAp66fwP6AxN9STg==}
-
-  subconverter-workers@https://codeload.github.com/jyl520/subconverter/tar.gz/4d13ffe7c85478500394135189e76eaea4a9d033:
-    resolution: {gitHosted: true, integrity: sha512-6VqQYHWGf6z8d3y40TzfVAXKAhzMO3pFkfka4Dzq2z4UBl0+fqMK4ejj7AFg0y6LaF/YeBIWDokNJmEjQPpAPg==, tarball: https://codeload.github.com/jyl520/subconverter/tar.gz/4d13ffe7c85478500394135189e76eaea4a9d033}
-    version: 1.0.0
 
   supports-color@10.2.2:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
@@ -1107,11 +1096,6 @@ packages:
         optional: true
       utf-8-validate:
         optional: true
-
-  yaml@2.9.1:
-    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
-    engines: {node: '>= 14.6'}
-    hasBin: true
 
   youch-core@0.3.3:
     resolution: {integrity: sha512-ho7XuGjLaJ2hWHoK8yFnsUGy2Y5uDpqSTq1FkHLK4/oqKtyUU1AFbOOxY4IpC9f0fTLjwYbslUz0Po5BpD1wrA==}
@@ -1894,18 +1878,11 @@ snapshots:
       '@img/sharp-win32-x64': 0.35.5
       '@types/node': 25.9.13
 
-  smol-toml@1.9.1: {}
-
   stubborn-fs@2.0.0:
     dependencies:
       stubborn-utils: 1.0.2
 
   stubborn-utils@1.0.2: {}
-
-  subconverter-workers@https://codeload.github.com/jyl520/subconverter/tar.gz/4d13ffe7c85478500394135189e76eaea4a9d033:
-    dependencies:
-      smol-toml: 1.9.1
-      yaml: 2.9.1
 
   supports-color@10.2.2: {}
 
@@ -1962,8 +1939,6 @@ snapshots:
       - vitest
 
   ws@8.23.1: {}
-
-  yaml@2.9.1: {}
 
   youch-core@0.3.3:
     dependencies:
