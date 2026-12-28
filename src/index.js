@@ -137,15 +137,15 @@ export default {
 
     } catch (error) {
       // 不打印请求 URL，避免泄露机场订阅 Token
-      console.error(
-        "SubConverter WASM exception:",
-        error instanceof Error ? error.name : "UnknownError"
-      );
+      console.error("WASM execution failed:", {
+        name: error?.name ?? "UnknownError",
+        message: error?.message ?? String(error),
+        stack: error?.stack ?? "No stack available"
+      });
 
-      return new Response(
-        "WASM execution failed. Check Worker logs.",
-        { status: 500 }
-      );
+      return new Response("WASM execution failed. Check Worker logs.", {
+        status: 500
+      });
     }
   }
 };
