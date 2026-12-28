@@ -15,6 +15,36 @@ export default {
       });
     }
 
+    if (url.pathname === "/debug-origin") {
+      const target = url.searchParams.get("url");
+
+      if (!target) {
+        return new Response("Missing url", { status: 400 });
+      }
+
+      const response = await fetch(target, {
+        headers: {
+          "User-Agent": "Clash.Meta",
+          "Accept": "*/*",
+          "Accept-Encoding": "identity"
+        }
+      });
+
+      return new Response(
+        JSON.stringify({
+          status: response.status,
+          server: response.headers.get("server"),
+          contentType: response.headers.get("content-type"),
+          body: (await response.text()).slice(0, 300)
+        }, null, 2),
+        {
+          headers: {
+            "Content-Type": "application/json"
+          }
+        }
+      );
+    }
+
     if (url.pathname !== "/sub") {
       return new Response("Not Found", { status: 404 });
     }
@@ -46,6 +76,14 @@ export default {
 
       try {
         result = JSON.parse(raw);
+        console.log("SubConverter diagnostics:", {
+          statusCode: result.status_code,
+          contentType: result.content_type,
+          contentLength: result.content?.length ?? 0,
+          hasProxies: result.content?.includes("proxies:") ?? false,
+          hasNoNodesError:
+            result.content?.includes("No nodes were found!") ?? false
+        });
       } catch {
         console.error("WASM returned invalid JSON");
 
@@ -65,6 +103,8 @@ export default {
           status: 502
         });
       }
+
+
 
       if (result.status_code !== 200) {
         console.error(
@@ -97,15 +137,15 @@ export default {
 
     } catch (error) {
       // 不打印请求 URL，避免泄露机场订阅 Token
-      console.error(
-        "SubConverter WASM exception:",
-        error instanceof Error ? error.name : "UnknownError"
-      );
+      console.error("WASM execution failed:", {
+        name: error?.name ?? "UnknownError",
+        message: error?.message ?? String(error),
+        stack: error?.stack ?? "No stack available"
+      });
 
-      return new Response(
-        "WASM execution failed. Check Worker logs.",
-        { status: 500 }
-      );
+      return new Response("WASM execution failed. Check Worker logs.", {
+        status: 500
+      });
     }
   }
 };
