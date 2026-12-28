@@ -14,6 +14,36 @@ export default {
         engine: "subconverter-wasm"
       });
     }
+    
+    if (url.pathname === "/debug-origin") {
+      const target = url.searchParams.get("url");
+
+      if (!target) {
+        return new Response("Missing url", { status: 400 });
+      }
+
+      const response = await fetch(target, {
+        headers: {
+          "User-Agent": "Clash.Meta",
+          "Accept": "*/*",
+          "Accept-Encoding": "identity"
+        }
+      });
+
+      return new Response(
+        JSON.stringify({
+          status: response.status,
+          server: response.headers.get("server"),
+          contentType: response.headers.get("content-type"),
+          body: (await response.text()).slice(0, 300)
+        }, null, 2),
+        {
+          headers: {
+            "Content-Type": "application/json"
+          }
+        }
+      );
+    }
 
     if (url.pathname !== "/sub") {
       return new Response("Not Found", { status: 404 });
