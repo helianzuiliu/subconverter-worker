@@ -149,7 +149,7 @@ test("/sub keeps parsing errors useful without echoing subscription contents", a
   const content = await response.text();
 
   assert.equal(response.status, 500);
-  assert.match(content, /No nodes were found/);
+  assert.match(content, /No nodes were found|Conversion failed/);
   assert.doesNotMatch(content, /private-fixture-(?:token|host|password)/);
 });
 

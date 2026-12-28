@@ -1,13 +1,47 @@
 import {
+  admin_write_file,
+  init_settings_wasm,
   initialize_subconverter_webapp,
   sub_process_wasm,
 } from "@jat/subconverter-wasm/workers";
+
+const embeddedSettings = `common:
+  enable_insert: false
+  prepend_insert_url: false
+  exclude_remarks: []
+  include_remarks: []
+  enable_filter: false
+  filter_script: ""
+  base_path: ""
+  proxy_config: SYSTEM
+  proxy_ruleset: SYSTEM
+  proxy_subscription: NONE
+node_pref:
+  sort_flag: false
+  filter_deprecated_nodes: false
+  append_sub_userinfo: true
+  clash_use_new_field_name: true
+  clash_proxies_style: flow
+  clash_proxy_groups_style: block
+  singbox_add_clash_modes: true
+userinfo:
+  stream_rule: []
+  time_rule: []
+`;
 
 let initialization;
 
 function initializeEngine() {
   if (!initialization) {
-    initialization = initialize_subconverter_webapp().catch((error) => {
+    initialization = (async () => {
+      try {
+        await initialize_subconverter_webapp();
+      } catch (error) {
+        console.warn("WASM default settings unavailable, using embedded settings");
+        await admin_write_file("pref.yml", embeddedSettings);
+        await init_settings_wasm("pref.yml");
+      }
+    })().catch((error) => {
       initialization = undefined;
       throw error;
     });
