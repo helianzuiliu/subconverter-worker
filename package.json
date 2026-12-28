@@ -12,6 +12,8 @@
     "@jat/subconverter-wasm": "^0.3.2"
   },
   "devDependencies": {
+		"oxfmt": "0.76.0",
+		"oxlint": "1.91.0",
     "wrangler": "^4.177.0"
   }
 }
