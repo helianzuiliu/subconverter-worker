@@ -6,14 +6,15 @@
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
     "start": "wrangler dev",
+    "test": "node --test tests/sub.test.mjs",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "@jat/subconverter-wasm": "^0.3.2"
   },
   "devDependencies": {
-		"oxfmt": "0.76.0",
-		"oxlint": "1.91.0",
+    "oxfmt": "0.76.0",
+    "oxlint": "1.91.0",
     "wrangler": "^4.177.0"
   }
 }
